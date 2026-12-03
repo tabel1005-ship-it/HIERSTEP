@@ -78,6 +78,7 @@ def run_simulation(params: Optional[Dict[str, Any]] = None) -> List[Dict[str, fl
     nc = N
     ac = aec * nc
     mc = ms/ac if ac else 0.0
+    mcc = mc / nc if nc else 0.0
     empd = emp / ac if ac else 0.0
     mfld = Jm / ac
     emter = emp / nc
@@ -89,20 +90,22 @@ def run_simulation(params: Optional[Dict[str, Any]] = None) -> List[Dict[str, fl
     else:
         ens = 0.0
     ec = ens / ac if ac else 0.0
+    ecc = ec / nc if nc else 0.0
     emj = ems / ens if ens else 0.0
     efld = Je / ac if ac else 0.0
     ensc = ens / nc if nc else 0.0
     msc = ms / nc if nc else 0.0
     emsc = ems / nc if nc else 0.0
     emc = ems / ac if ac else 0.0
+    emcc = emc / nc if nc else 0.0
 
     rows: List[Dict[str, float]] = []
     rows.append({
         "L": L, "at": at, "ac": ac, "aec": aec, "nc": nc,
         "Je": Je, "Jm": Jm, "emp": emp, "tr": tr, "R": R,
         "empd": empd, "empg": empg, "emter": emter, "ems": ems, "emg": emg,
-        "ms": ms, "mc": mc, "mfld": mfld, "ens": ens, "ec": ec, "efld": efld, "me": me, "emj": emj,
-        "ensc": ensc, "msc": msc, "emsc": emsc, "emc": emc,
+        "ms": ms, "mc": mc, "mcc": mcc, "mfld": mfld, "ens": ens, "ec": ec, "ecc": ecc, "efld": efld, "me": me, "emj": emj,
+        "ensc": ensc, "msc": msc, "emsc": emsc, "emc": emc, "emcc": emcc,
     })
 
     while True:
@@ -127,6 +130,7 @@ def run_simulation(params: Optional[Dict[str, Any]] = None) -> List[Dict[str, fl
         ms = Jm * R
         emter = emp / nc if nc else 0.0
         mc = ms / ac if ac else 0.0
+        mcc = mc / nc if nc else 0.0
         ems = emp * R
         emg = ems / ms if ms else 0.0
         if R:
@@ -134,11 +138,13 @@ def run_simulation(params: Optional[Dict[str, Any]] = None) -> List[Dict[str, fl
         else:
             ens = 0.0
         ec = ens / ac if ac else 0.0
+        ecc = ec / nc if nc else 0.0
         emj = ems / ens
         ensc = ens / nc if nc else 0.0
         msc = ms / nc if nc else 0.0
         emsc = ems / nc if nc else 0.0
         emc = ems / ac if ac else 0.0
+        emcc = emc / nc if nc else 0.0
 
         if nc < 1:
             break
@@ -147,8 +153,8 @@ def run_simulation(params: Optional[Dict[str, Any]] = None) -> List[Dict[str, fl
             "L": L, "at": at, "ac": ac, "aec": aec, "nc": nc,
             "Je": Je, "Jm": Jm, "emp": emp, "tr": tr, "R": R,
             "empd": empd, "empg": empg, "emter": emter, "ems": ems, "emg": emg,
-            "ms": ms, "mc": mc, "mfld": mfld, "ens": ens, "ec": ec, "efld": efld, "me": me, "emj": emj,
-            "ensc": ensc, "msc": msc, "emsc": emsc, "emc": emc,
+            "ms": ms, "mc": mc, "mcc": mcc, "mfld": mfld, "ens": ens, "ec": ec, "ecc": ecc, "efld": efld, "me": me, "emj": emj,
+            "ensc": ensc, "msc": msc, "emsc": emsc, "emc": emc, "emcc": emcc,
         })
 
     return rows
@@ -166,17 +172,20 @@ VARIABLES = {
     "Je": "Energy flow",
     "ens": "Energy stored in all centers",
     "ec": "Energy concentrated in all centers^",
+    "ecc": "Energy concentrated in ONE center^",
     "ensc": "Energy stored in ONE center^",
     "efld": "Energy flow density in centers",
     "Jm": "Mass flow",
     "ms": "Mass stored in all centers",
     "msc": "Mass stored in ONE center^",
-    "mc": "Mass concentration in all centers*",
+    "mc": "Mass concentrated in all centers*",
+    "mcc": "Mass concentrated in ONE center*",
     "mfld": "Mass flow density in all centers*",
     "me": "Mass/energy coupling factor*",
     "emp": "Emergy flow (Empower)",
     "ems": "Emergy stored in all centers",
     "emc": "Emergy concentrated in all centers^",
+    "emcc": "Emergy concentrated in ONE center^",
     "emsc": "Emergy stored in ONE center^",
     "emg": "Emergy per mass stored",
     "emj": "Emergy per energy stored^",
@@ -190,9 +199,9 @@ VARIABLES = {
 KEY_VARIABLES = [
     "L", "R",
     "at", "nc", "ac", "aec",
-    "Je", "ens", "ec", "ensc", "efld",
-    "Jm", "ms", "msc", "mc", "mfld", "me",
-    "emp", "ems", "emc", "emsc", "empd", "emter", "tr", "empg", "emj", "emg",
+    "Je", "ens", "ensc", "ec", "ecc", "efld",
+    "Jm", "ms", "msc", "mc", "mcc", "mfld", "me",
+    "emp", "ems", "emsc", "emc", "emcc", "empd", "emter", "tr", "empg", "emj", "emg",
 ]
 
 # All GUI/simulation variables with descriptions, except level (L) and replacement time (R),
