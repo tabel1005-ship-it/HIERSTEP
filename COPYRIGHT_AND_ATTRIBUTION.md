@@ -20,8 +20,10 @@ Thomas Abel's contributions include:
 
 The technical documentation and accompanying academic paper describe these additions and their relationship to Odum's original program.
 
-## Rights and Reuse
+## Permission and Licensing
 
-This notice documents the origins and contributions to this project. It does not claim ownership of H. T. Odum's original work or grant permission to reproduce material from his publication.
+Mary Odum, daughter of H. T. Odum, has given written permission to republish and provide access to the original BASIC program, to publish the Python adaptation, and to distribute the Python version under the MIT open-source license.
 
-No separate open-source license is currently specified for this repository. Anyone wishing to reuse or redistribute the software should seek clarification of applicable rights and permissions.
+This repository acknowledges H. T. Odum as the originator of the HIERSTEP model and original BASIC program, and distinguishes those contributions from the subsequent Python adaptation and additions by Thomas Abel.
+
+The Python adaptation is distributed under the MIT License. See the LICENSE file in this repository.
